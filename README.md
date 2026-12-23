@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nurdia.co — Reseller Management System
 
-## Getting Started
+**nurdia.co** is an internal inventory, multi-location stock, and order pickup management system built as a portfolio project for a small family reseller business operating across **Bandung Kota** and **Majalaya**, Indonesia.
 
-First, run the development server:
+> **Note:** This is an internal family business application (not a public self-signup SaaS product). Public visitors can explore the read-only **Demo Mode** (`/demo`) using synthetic data without accessing production records.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Main Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Project Introduction (`/`)** — Public overview of the system, workflows, and architecture.
+- **Public Read-Only Demo (`/demo/*`)** — Interactive read-only exploration of simulated products, multi-location inventory, orders, pickup queues, and reports (`DEMO MODE — READ ONLY`).
+- **Internal Authentication (`/login`)** — Server-validated email/password login via Supabase Auth (`Owner` and `Operational` roles; no public registration).
+- **Product Management** — Catalog with categories, SKUs, variants, images, and role-protected purchase pricing.
+- **Multi-Location Inventory** — Separate physical, reserved, and available stock tracking for Bandung Kota and Majalaya.
+- **Order & Pickup Management** — Multi-channel order recording (WhatsApp, Instagram, Facebook, Direct) and mobile-friendly customer pickup verification.
+- **Stock Transfers & Audit History** — Inter-location transfer tracking and immutable stock movement logs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Technology Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React
+- **Validation:** Zod
+- **Backend / Auth / Database:** Supabase (`@supabase/supabase-js`, `@supabase/ssr`) & PostgreSQL (RLS + atomic RPC migrations in `supabase/migrations/`)
 
-## Learn More
+## Public Demo Behavior
 
-To learn more about Next.js, take a look at the following resources:
+- Accessible at `/demo` without authentication.
+- Uses strictly isolated synthetic data from `src/lib/demo/data.ts`.
+- Never imports `AppStoreContext`, production mock data, or Supabase clients.
+- All mutation actions (create, edit, delete, confirm, adjust, transfer) are disabled/excluded.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Development Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Configure environment variables in `.env.local` (do not commit `.env.local`):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   > The public homepage (`/`) and `/demo/*` can run without connecting to production Supabase. `/login` and private routes require valid Supabase configuration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
+
+4. Run verification checks:
+   ```bash
+   npx next typegen
+   npx tsc --noEmit
+   npm run lint
+   npm run build
+   ```
